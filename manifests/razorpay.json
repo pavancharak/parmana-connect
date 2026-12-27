@@ -1,0 +1,21 @@
+{
+  "system": "razorpay",
+  "baseUrl": "https://api.razorpay.com",
+  "apiVersion": "v1",
+  "credential": {
+    "type": "header",
+    "headerName": "Authorization",
+    "secretRef": "RAZORPAY_AUTHORIZATION"
+  },
+  "capabilities": [
+    {
+      "id": "razorpay:payment-fetch",
+      "method": "GET",
+      "path": "/v1/payments/{paymentId}",
+      "effect": "read",
+      "input": {
+        "paymentId": { "type": "string", "required": true }
+      }
+    }
+  ]
+}
