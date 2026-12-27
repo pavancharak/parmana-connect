@@ -1,6 +1,6 @@
 # Connector readiness plan (service side)
 
-- **Status:** Proposed. Depends on the vendor-modules design record (`docs/DECISION-VENDOR-MODULES.md`), which the owner has not yet accepted.
+- **Status:** Accepted by the owner, 2026-12-27. Depends on the vendor-modules design record (`docs/DECISION-VENDOR-MODULES.md`), which the owner has not yet accepted.
 - **Owner:** Pavan Charak
 - **Date:** 2026-12-27
 
