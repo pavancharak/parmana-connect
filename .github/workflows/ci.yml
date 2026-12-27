@@ -84,3 +84,11 @@ jobs:
 
       - name: Report high findings
         run: npm audit --omit=dev --audit-level=high || true
+
+  container-build:
+    runs-on: ubuntu-latest
+    # Builds the image on every change, so a broken Dockerfile fails in review. Does not push.
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t parmana-connect:ci .
