@@ -1,6 +1,6 @@
 # Decision: vendor modules run inside the connect service
 
-- **Status:** Proposed. Not yet decided by the owner.
+- **Status:** Accepted by the owner, 2026-12-27, with the three recommended answers.
 - **Date:** 2026-12-27
 - **Decides:** how a vendor that needs checks a manifest cannot express (such as a Razorpay refund that must look up earlier refunds first) is run by `parmana-connect`.
 
