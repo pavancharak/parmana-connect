@@ -46,7 +46,7 @@ export function loadServiceConfig(
     throw new ConfigError(`PARMANA_SERVICE_BEARER_TOKEN must be at least ${MIN_TOKEN_LENGTH} characters`);
   }
 
-  required(env, "PARMANA_POLICY_DIR");
+  // PARMANA_POLICY_DIR is not read here: this service executes signed releases and never loads policies.
 
   const publicKeyPath = required(env, "PARMANA_PUBLIC_KEY_FILE");
   const publicKey = parsePublicKey(readers.readFile(publicKeyPath), "PARMANA_PUBLIC_KEY_FILE");
