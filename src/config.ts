@@ -48,14 +48,18 @@ export function loadServiceConfig(
 
   required(env, "PARMANA_POLICY_DIR");
 
-  const publicKeyPath = required(env, "PARMANA_PUBLIC_KEY_FILE");
-  const publicKey = parsePublicKey(readers.readFile(publicKeyPath), "PARMANA_PUBLIC_KEY_FILE");
+  // The key and the manifest can come from an environment variable holding the content
+  // (PARMANA_PUBLIC_KEY, PARMANA_CONNECTOR_MANIFEST_JSON), which hosts such as Vercel need,
+  // or from a file path (PARMANA_PUBLIC_KEY_FILE, PARMANA_CONNECTOR_MANIFEST). Exactly one
+  // source must be set for each, so a leftover value cannot silently win.
+  const publicKeyPem = configText(env, readers, "PARMANA_PUBLIC_KEY", "PARMANA_PUBLIC_KEY_FILE");
+  const publicKey = parsePublicKey(publicKeyPem.text, publicKeyPem.source);
 
-  const manifestPath = required(env, "PARMANA_CONNECTOR_MANIFEST");
-  const manifestResult = loadManifest(readers.readFile(manifestPath));
+  const manifestText = configText(env, readers, "PARMANA_CONNECTOR_MANIFEST_JSON", "PARMANA_CONNECTOR_MANIFEST");
+  const manifestResult = loadManifest(manifestText.text);
   if (!manifestResult.ok) {
     const first = manifestResult.errors[0];
-    throw new ConfigError(`PARMANA_CONNECTOR_MANIFEST is invalid at ${first?.path || "/"}: ${first?.message ?? "invalid"}`);
+    throw new ConfigError(`${manifestText.source} is invalid at ${first?.path || "/"}: ${first?.message ?? "invalid"}`);
   }
   const manifest = manifestResult.manifest;
 
@@ -115,6 +119,32 @@ export class ConfigError extends Error {
     super(message);
     this.name = "ConfigError";
   }
+}
+
+/**
+ * Reads a setting that may come from an inline variable or from a file path.
+ * Setting both, or neither, stops startup and names both variables.
+ */
+function configText(
+  env: Readonly<Record<string, string | undefined>>,
+  readers: ConfigReaders,
+  inlineName: string,
+  pathName: string,
+): { text: string; source: string } {
+  const inline = env[inlineName];
+  const path = env[pathName];
+  const hasInline = inline !== undefined && inline.trim() !== "";
+  const hasPath = path !== undefined && path.trim() !== "";
+  if (hasInline && hasPath) {
+    throw new ConfigError(`${inlineName} and ${pathName} are both set. Set only one`);
+  }
+  if (hasInline) {
+    return { text: inline.replace(/\\n/g, "\n"), source: inlineName };
+  }
+  if (hasPath) {
+    return { text: readers.readFile(path), source: pathName };
+  }
+  throw new ConfigError(`${inlineName} or ${pathName} is required`);
 }
 
 function required(env: Readonly<Record<string, string | undefined>>, name: string): string {
