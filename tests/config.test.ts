@@ -92,8 +92,8 @@ describe("loadServiceConfig", () => {
     expect(message).not.toContain("short");
   });
 
-  it("refuses a missing policy directory", () => {
-    expect(refusal({ PARMANA_POLICY_DIR: undefined })).toBe("PARMANA_POLICY_DIR is required");
+  it("starts without a policy directory, because the service never loads policies", () => {
+    expect(() => loadServiceConfig(env({ PARMANA_POLICY_DIR: undefined, PARMANA_RELEASE_ONLY: "false" }), readers)).not.toThrow();
   });
 
   it("refuses a public key that is not Ed25519", () => {
