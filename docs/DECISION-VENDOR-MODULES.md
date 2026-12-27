@@ -52,4 +52,4 @@ Each question has a recommended answer. None is decided. The owner decides, and 
    *Recommended:* the service depends on an exact release of `parmana-connectors`, with a lockfile and the commit recorded. A module version change is a dependency change, so it goes through review like any other. A live release never runs a module version that was not reviewed.
 
 3. **Who approves a new module?**
-   *Recommended:* the owner reviews every new module. A module that can reach a live system also needs a second reviewer from the standing roster, which does not exist yet. Until it does, live modules wait, and test-mode modules need only the owner.
+   *Recommended:* the owner reviews every new module's code on GitHub. A module that can reach a live system also needs a second approval from a member of the standing roster, given through Parmana core's existing maker-checker flow with that member's step-up key, on their own machine. That approval does not depend on GitHub, so a roster member without a GitHub account can give it. Test-mode modules need only the owner's review.
