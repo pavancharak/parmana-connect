@@ -112,3 +112,43 @@ describe("loadServiceConfig", () => {
     expect(refusal({ PARMANA_SERVICE_PORT: "70000" })).toBe("PARMANA_SERVICE_PORT must be an integer from 1 to 65535");
   });
 });
+
+describe("inline key and manifest (for hosts without a filesystem, such as Vercel)", () => {
+  it("accepts the key and the manifest as environment variables, without any file", () => {
+    const config = loadServiceConfig(
+      env({
+        PARMANA_PUBLIC_KEY_FILE: undefined,
+        PARMANA_CONNECTOR_MANIFEST: undefined,
+        PARMANA_PUBLIC_KEY: ed25519Pem,
+        PARMANA_CONNECTOR_MANIFEST_JSON: MANIFEST,
+        PARMANA_RELEASE_ONLY: "false",
+      }),
+      { readFile: () => { throw new Error("no file should be read"); } },
+    );
+    expect(config.manifest.system).toBe("example");
+    expect(config.publicKey.asymmetricKeyType).toBe("ed25519");
+  });
+
+  it("accepts a key with escaped line breaks, which environment variables often hold", () => {
+    const escaped = ed25519Pem.replace(/\n/g, "\\n");
+    const config = loadServiceConfig(
+      env({ PARMANA_PUBLIC_KEY_FILE: undefined, PARMANA_PUBLIC_KEY: escaped, PARMANA_RELEASE_ONLY: "false" }),
+      readers,
+    );
+    expect(config.publicKey.asymmetricKeyType).toBe("ed25519");
+  });
+
+  it("refuses both the inline key and the key file, and names both", () => {
+    expect(refusal({ PARMANA_PUBLIC_KEY: ed25519Pem })).toBe("PARMANA_PUBLIC_KEY and PARMANA_PUBLIC_KEY_FILE are both set. Set only one");
+  });
+
+  it("refuses when neither the inline key nor the key file is set", () => {
+    expect(refusal({ PARMANA_PUBLIC_KEY_FILE: undefined })).toBe("PARMANA_PUBLIC_KEY or PARMANA_PUBLIC_KEY_FILE is required");
+  });
+
+  it("refuses both the inline manifest and the manifest path", () => {
+    expect(refusal({ PARMANA_CONNECTOR_MANIFEST_JSON: MANIFEST })).toBe(
+      "PARMANA_CONNECTOR_MANIFEST_JSON and PARMANA_CONNECTOR_MANIFEST are both set. Set only one",
+    );
+  });
+});
