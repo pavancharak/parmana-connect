@@ -43,6 +43,13 @@ The safety checks are logic, and logic is tested as code. Under A, the same chec
 
 ## Open questions
 
-- Which repository owns the module interface: `parmana-connect` or `parmana-connectors`?
-- How is a module version pinned, so a change in `parmana-connectors` cannot change what a live release does without a new review?
-- Who approves a new module: the owner alone, or a second reviewer?
+Each question has a recommended answer. None is decided. The owner decides, and the status above stays Proposed until then.
+
+1. **Which repository owns the module interface?**
+   *Recommended:* `parmana-connect`. It is the runner, and it is the code that verifies core's signature before any module is called. The interface belongs next to that check. Vendor modules stay in `parmana-connectors`.
+
+2. **How is a module version pinned?**
+   *Recommended:* the service depends on an exact release of `parmana-connectors`, with a lockfile and the commit recorded. A module version change is a dependency change, so it goes through review like any other. A live release never runs a module version that was not reviewed.
+
+3. **Who approves a new module?**
+   *Recommended:* the owner reviews every new module. A module that can reach a live system also needs a second reviewer from the standing roster, which does not exist yet. Until it does, live modules wait, and test-mode modules need only the owner.
