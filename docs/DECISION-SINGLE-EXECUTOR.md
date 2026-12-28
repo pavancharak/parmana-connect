@@ -1,6 +1,6 @@
 # Decision: one executor, with vendor code inside it
 
-- **Status:** Proposed. Owner decision needed.
+- **Status:** Accepted by the owner, 2026-12-28. The renaming is still to do (step 4).
 - **Supersedes:** the pinned-library part of `docs/DECISION-VENDOR-MODULES.md` (option B, open questions 1 and 2). The rest of that record stands.
 - **Name:** Parmana Executor (this repository, renamed after the code merge).
 
@@ -41,5 +41,5 @@ Two services only:
 
 ## Open questions
 
-1. **Accept this design (replacing the pinned library)?** Recommended: yes.
-2. **Rename now or after the code merge?** Recommended: after, so the URLs don't change mid-work.
+1. **Accepted** on 2026-12-28, replacing the pinned library.
+2. **Rename after the code merge**, so the URLs don't change mid-work. Accepted with the design.
