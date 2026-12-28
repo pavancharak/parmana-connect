@@ -146,7 +146,7 @@ Expected: no errors at the end of `npm run build`. It produces `dist\main.js`.
 New-Item -ItemType Directory -Force keys, manifests, policies | Out-Null
 ```
 
-`policies` must exist, because the service requires `PARMANA_POLICY_DIR` to point at an existing folder.
+The service does not read a policy folder, so `PARMANA_POLICY_DIR` is not needed to run it. `doctor` still checks for it.
 
 ### A4. Create the public key file (test key)
 
@@ -273,7 +273,7 @@ The same service, on the internet, so `parmana-core` can reach it. Render's free
 | `PARMANA_SERVICE_BEARER_TOKEN` | Value of the same key in local `.env` | Must match exactly |
 | `PARMANA_PUBLIC_KEY_FILE` | `/etc/secrets/parmana-public.pem` | Secret file path |
 | `PARMANA_CONNECTOR_MANIFEST` | `/etc/secrets/httpbin.json` | Secret file path |
-| `PARMANA_POLICY_DIR` | `.` | Any existing folder |
+| `PARMANA_POLICY_DIR` | not needed | Not read by the service |
 | `PARMANA_NONCE_STORE` | `memory` | One instance only (see section 11) |
 | `HTTPBIN_TOKEN` | `test-only-not-a-real-secret` | Upstream test value |
 

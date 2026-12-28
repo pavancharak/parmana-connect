@@ -62,7 +62,7 @@ The program is `src/main.ts`, started with `npm start` after `npm run build`. It
 | `PARMANA_PUBLIC_KEY_FILE`      | yes             | Path to Parmana's Ed25519 public key, in PEM.                     |
 | `PARMANA_CONNECTOR_MANIFEST`   | yes             | Path to the connector manifest (JSON or YAML).                    |
 | `<secretRef>`                  | yes             | The upstream secret. Its name is the `secretRef` in the manifest. |
-| `PARMANA_POLICY_DIR`           | yes             | Any existing directory. The crypto bootstrap requires it.         |
+| `PARMANA_POLICY_DIR`           | no              | Not read by the service. It never loads policies.                 |
 | `PARMANA_NONCE_STORE`          | no              | `postgres` (default) or `memory`.                                 |
 | `PARMANA_DATABASE_URL`         | with `postgres` | Connection string for the nonce database.                         |
 | `PARMANA_SERVICE_PORT`         | no              | Default 8080.                                                     |

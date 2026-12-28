@@ -204,7 +204,7 @@ The `parmana-public.pem` you created in Part 1 is a test key. Real requests from
 | Symptom                                    | Cause and fix                                                                                                    |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | `PARMANA_SERVICE_BEARER_TOKEN is required` | `.env` has a byte-order mark, or the variable is missing. Rewrite `.env` with Step 6, which uses ASCII encoding. |
-| Error names `PARMANA_POLICY_DIR`           | The variable is missing from `.env`, or the folder it names does not exist. Run Part 1 Steps 3 and 6.            |
+| `doctor` reports `PARMANA_POLICY_DIR`      | The folder it names does not exist. The service itself does not need it, so this only affects `doctor`.       |
 | `fetch failed` from the test script        | The service is not running. Start it with Step 7 in Part 1.                                                      |
 | `401` from the test script                 | Expected for an empty request. The service is up.                                                                |
 | Render build fails on `npm ci`             | Check that `package-lock.json` is in the repository.                                                             |

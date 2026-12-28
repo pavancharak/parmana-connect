@@ -357,7 +357,7 @@ Steps are in `docs/SETUP.md`, Part 2. The main points:
 | `PARMANA_SERVICE_BEARER_TOKEN` | the same value as your local `.env` |
 | `PARMANA_PUBLIC_KEY_FILE` | `/etc/secrets/parmana-public.pem` |
 | `PARMANA_CONNECTOR_MANIFEST` | `/etc/secrets/httpbin.json` |
-| `PARMANA_POLICY_DIR` | `.` |
+| `PARMANA_POLICY_DIR` | not needed (not read by the service) |
 | `PARMANA_NONCE_STORE` | `memory` |
 | `HTTPBIN_TOKEN` | `test-only-not-a-real-secret` |
 | `PARMANA_RELEASE_AUDIENCE` | `https://parmana-connect.onrender.com/execute` |

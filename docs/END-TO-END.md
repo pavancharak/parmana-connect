@@ -84,7 +84,7 @@ The service receives approved requests from Parmana. Its settings come from the 
 | `PARMANA_PUBLIC_KEY_FILE`                    | Path to Parmana's Ed25519 public key, in PEM.                                         |
 | `PARMANA_CONNECTOR_MANIFEST`                 | Path to the manifest from step 2.                                                     |
 | `EXAMPLE_TOKEN` (or the name in `secretRef`) | The upstream secret.                                                                  |
-| `PARMANA_POLICY_DIR`                         | Any existing directory. The crypto bootstrap requires it.                             |
+| `PARMANA_POLICY_DIR`                         | Not needed. The service never loads policies. `doctor` still checks for it.           |
 | `PARMANA_DATABASE_URL`                       | PostgreSQL, for the shared nonce store. Required unless `PARMANA_NONCE_STORE=memory`. |
 
 Then run:

@@ -83,10 +83,12 @@ node --env-file=.env dist/main.js
 | Setting | Required | Default | What it is for |
 | --- | --- | --- | --- |
 | `PARMANA_SERVICE_BEARER_TOKEN` | Yes | none | A shared secret for signed authorizations. At least 32 characters |
-| `PARMANA_PUBLIC_KEY_FILE` | Yes | none | The path to Parmana's public key, in PEM format |
-| `PARMANA_CONNECTOR_MANIFEST` | Yes | none | The path to the manifest, in JSON or YAML |
+| `PARMANA_PUBLIC_KEY_FILE` | One of this or `PARMANA_PUBLIC_KEY` | none | The path to Parmana's public key, in PEM format |
+| `PARMANA_PUBLIC_KEY` | One of this or `PARMANA_PUBLIC_KEY_FILE` | none | The key itself, in PEM format on one line with `\n` between lines. For hosts with no filesystem, such as Vercel. Setting both forms is refused |
+| `PARMANA_CONNECTOR_MANIFEST` | One of this or `PARMANA_CONNECTOR_MANIFEST_JSON` | none | The path to the manifest, in JSON or YAML |
+| `PARMANA_CONNECTOR_MANIFEST_JSON` | One of this or `PARMANA_CONNECTOR_MANIFEST` | none | The manifest itself, as JSON on one line. Setting both forms is refused |
 | The manifest's `secretRef` | Yes | none | The name of the environment variable that holds the outside system's password |
-| `PARMANA_POLICY_DIR` | Yes | none | A folder that exists. The crypto setup requires it |
+| `PARMANA_POLICY_DIR` | No | none | Not read by the service, which executes signed releases and never loads policies. `doctor` still checks for it; see [DOCTOR.md](docs/DOCTOR.md) |
 | `PARMANA_RELEASE_AUDIENCE` | For releases | unset | The service's address as registered in Parmana, for example `https://service.example.com/execute`. Must be `https` |
 | `PARMANA_EXPECTED_KEY_FINGERPRINT` | Yes, while release-only is on | unset | Pins the key. The service won't start unless the key in `PARMANA_PUBLIC_KEY_FILE` has this `sha256:` fingerprint. Use the value you checked through a second channel |
 | `PARMANA_ALLOW_UNPINNED_KEY` | No | unset | Set to `true` only for local development, to start without a key pin. Never set it in production |
